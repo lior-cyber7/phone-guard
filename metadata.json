@@ -1,0 +1,6 @@
+{
+  "name": "PhoneGuard Memes",
+  "description": "Live browser preview, detector simulator, and downloadable Windows Python project for PhoneGuard Memes.",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

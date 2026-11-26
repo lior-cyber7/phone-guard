@@ -1,0 +1,98 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-header">
+  <h1 class="page-title" data-i18n="history_title">{{ t.history_title }}</h1>
+  <div class="btn-group">
+    <a href="/api/history/export.csv" id="btn-export-csv" class="btn btn-secondary" data-i18n="export_csv">{{ t.export_csv }}</a>
+    <button type="button" id="btn-clear-history" class="btn btn-danger" data-i18n="clear_history">{{ t.clear_history }}</button>
+  </div>
+</div>
+
+<section class="stats-summary-grid">
+  <div class="card">
+    <h2 class="card-title" data-i18n="daily_stats">{{ t.daily_stats }}</h2>
+    <div class="kv-list">
+      <div class="kv-row"><span data-i18n="today_detections">{{ t.today_detections }}</span><strong id="st-day-det">{{ stats.daily.detections }}</strong></div>
+      <div class="kv-row"><span data-i18n="today_plays">{{ t.today_plays }}</span><strong id="st-day-play">{{ stats.daily.meme_plays }}</strong></div>
+    </div>
+  </div>
+  <div class="card">
+    <h2 class="card-title" data-i18n="weekly_stats">{{ t.weekly_stats }}</h2>
+    <div class="kv-list">
+      <div class="kv-row"><span data-i18n="today_detections">{{ t.today_detections }} (7d)</span><strong id="st-wk-det">{{ stats.weekly.detections }}</strong></div>
+      <div class="kv-row"><span data-i18n="today_plays">{{ t.today_plays }} (7d)</span><strong id="st-wk-play">{{ stats.weekly.meme_plays }}</strong></div>
+      <div class="kv-row"><span data-i18n="most_played">{{ t.most_played }}</span><strong id="st-most-played">{% if stats.most_played_meme %}{{ stats.most_played_meme.title }} ({{ stats.most_played_meme.plays }}){% else %}--{% endif %}</strong></div>
+    </div>
+  </div>
+  <div class="card">
+    <h2 class="card-title" data-i18n="rarity_chart">{{ t.rarity_chart }}</h2>
+    <div id="rarity-bars" class="bar-list"></div>
+  </div>
+  <div class="card">
+    <h2 class="card-title" data-i18n="weekly_chart">{{ t.weekly_chart }}</h2>
+    <div id="weekly-chart" class="weekly-chart"></div>
+  </div>
+</section>
+
+<section class="card toolbar-card">
+  <div class="toolbar-row">
+    <input type="search" id="hist-search" class="input-control" placeholder="{{ t.search_placeholder }}" />
+    <select id="hist-type" class="input-control" aria-label="{{ t.filter_event_type }}">
+      <option value="all" data-i18n="all_events">{{ t.all_events }}</option>
+      <option value="phone_detected">phone_detected</option>
+      <option value="meme_played">meme_played</option>
+      <option value="gesture">gesture</option>
+      <option value="head_pose">head_pose</option>
+      <option value="focus">focus</option>
+      <option value="achievement">achievement</option>
+    </select>
+    <select id="hist-rarity" class="input-control" aria-label="Rarity Filter">
+      <option value="all" data-i18n="all_rarities">{{ t.all_rarities }}</option>
+      <option value="common">common</option>
+      <option value="rare">rare</option>
+      <option value="epic">epic</option>
+      <option value="legendary">legendary</option>
+    </select>
+    <input type="date" id="hist-from" class="input-control" aria-label="From Date" />
+    <input type="date" id="hist-to" class="input-control" aria-label="To Date" />
+    <div class="btn-group">
+      <button type="button" id="btn-view-table" class="btn btn-primary btn-sm" data-i18n="view_table">{{ t.view_table }}</button>
+      <button type="button" id="btn-view-timeline" class="btn btn-secondary btn-sm" data-i18n="view_timeline">{{ t.view_timeline }}</button>
+    </div>
+  </div>
+</section>
+
+<section class="card">
+  <div id="history-table-wrap" class="table-wrap">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th data-i18n="tbl_id">{{ t.tbl_id }}</th>
+          <th data-i18n="tbl_time">{{ t.tbl_time }}</th>
+          <th data-i18n="tbl_event">{{ t.tbl_event }}</th>
+          <th data-i18n="tbl_meme">{{ t.tbl_meme }}</th>
+          <th data-i18n="tbl_rarity">{{ t.tbl_rarity }}</th>
+          <th data-i18n="tbl_plays">{{ t.tbl_plays }}</th>
+          <th data-i18n="tbl_details">{{ t.tbl_details }}</th>
+        </tr>
+      </thead>
+      <tbody id="history-tbody"></tbody>
+    </table>
+  </div>
+  <div id="history-timeline-wrap" class="timeline-list hidden"></div>
+  <div id="history-empty" class="empty-state hidden" data-i18n="no_data">{{ t.no_data }}</div>
+</section>
+
+<dialog id="confirm-clear-dialog" class="media-dialog">
+  <div class="dialog-header">
+    <h3 data-i18n="clear_history">{{ t.clear_history }}</h3>
+  </div>
+  <div class="dialog-body">
+    <p data-i18n="confirm_clear_history">{{ t.confirm_clear_history }}</p>
+    <div class="btn-group">
+      <button type="button" id="btn-confirm-clear" class="btn btn-danger" data-i18n="clear_history">{{ t.clear_history }}</button>
+      <button type="button" id="btn-cancel-clear" class="btn btn-secondary" data-i18n="btn_cancel">{{ t.btn_cancel }}</button>
+    </div>
+  </div>
+</dialog>
+{% endblock %}

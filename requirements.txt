@@ -1,0 +1,18 @@
+# Configuration
+PyYAML==6.0.2
+
+# Camera Capture & Computer Vision (CPU default / optional CUDA)
+numpy>=1.26.0
+opencv-python>=4.9.0
+ultralytics>=8.2.0
+
+# Fullscreen Meme Video Playback (VLC recommended; OpenCV fallback included)
+python-vlc>=3.0.20123
+
+# Hand Gesture Control (Hands) & Opt-In Head Pose Estimation (FaceMesh)
+mediapipe>=0.10.14
+
+# Local Web Dashboard & Templates (stdlib fallback included when omitted)
+fastapi>=0.115.0
+uvicorn[standard]>=0.30.0
+jinja2>=3.1.4

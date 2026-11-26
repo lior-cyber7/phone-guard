@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-header">
+  <h1 class="page-title" data-i18n="library_title">{{ t.library_title }}</h1>
+  <div class="btn-group">
+    <button type="button" class="btn btn-secondary" id="btn-scan-library" data-i18n="btn_scan_dir">{{ t.btn_scan_dir }}</button>
+    <button type="button" class="btn btn-secondary" id="btn-auto-rarity" data-i18n="btn_auto_rarity">{{ t.btn_auto_rarity }}</button>
+  </div>
+</div>
+
+<section class="card upload-card">
+  <div id="upload-dropzone" class="dropzone" tabindex="0">
+    <div class="dropzone-title" data-i18n="upload_zone_title">{{ t.upload_zone_title }}</div>
+    <p class="dropzone-hint" data-i18n="upload_zone_hint">{{ t.upload_zone_hint }}</p>
+    <div class="upload-controls">
+      <select id="upload-rarity" class="input-control" aria-label="Upload Rarity">
+        <option value="common">Common</option>
+        <option value="rare">Rare</option>
+        <option value="epic">Epic</option>
+        <option value="legendary">Legendary</option>
+      </select>
+      <input type="text" id="upload-tags" class="input-control" placeholder="{{ t.upload_tags_placeholder }}" data-i18n-placeholder="upload_tags_placeholder" />
+      <label class="btn btn-primary upload-btn">
+        <span data-i18n="btn_choose_files">{{ t.btn_choose_files }}</span>
+        <input type="file" id="upload-file-input" multiple accept=".mp4,.mkv,.webm,.mov,.gif" hidden />
+      </label>
+    </div>
+    <div id="upload-progress-wrap" class="progress-wrap hidden">
+      <div id="upload-progress-bar" class="progress-bar"></div>
+    </div>
+    <div id="upload-feedback" class="feedback-line"></div>
+  </div>
+</section>
+
+<section class="card toolbar-card">
+  <div class="toolbar-row">
+    <input type="search" id="lib-search" class="input-control" placeholder="{{ t.search_placeholder }}" data-i18n-placeholder="search_placeholder" />
+    <select id="lib-rarity-filter" class="input-control" aria-label="Filter by Rarity">
+      <option value="all" data-i18n="all_rarities">{{ t.all_rarities }}</option>
+      <option value="common">Common</option>
+      <option value="rare">Rare</option>
+      <option value="epic">Epic</option>
+      <option value="legendary">Legendary</option>
+    </select>
+    <div class="bulk-controls">
+      <button type="button" class="btn btn-secondary btn-sm" id="btn-bulk-enable" data-i18n="bulk_enable">{{ t.bulk_enable }}</button>
+      <button type="button" class="btn btn-secondary btn-sm" id="btn-bulk-disable" data-i18n="bulk_disable">{{ t.bulk_disable }}</button>
+      <button type="button" class="btn btn-danger btn-sm" id="btn-bulk-delete" data-i18n="bulk_delete">{{ t.bulk_delete }}</button>
+    </div>
+  </div>
+</section>
+
+<div id="library-grid" class="library-grid"></div>
+
+<dialog id="preview-modal" class="media-dialog">
+  <div class="dialog-header">
+    <h3 id="preview-modal-title">Preview</h3>
+    <button type="button" id="close-preview-modal" class="btn btn-secondary btn-sm" aria-label="Close Preview">✕</button>
+  </div>
+  <div id="preview-modal-body" class="dialog-body"></div>
+</dialog>
+{% endblock %}

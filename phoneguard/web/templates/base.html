@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="{{ lang }}" dir="{{ dir }}" data-lang="{{ lang }}">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{{ t.app_title }}</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body data-page="{{ active_page }}" data-hotkey="{{ hotkey }}">
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="Main Navigation">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">PG</div>
+          <div class="brand-text">
+            <div class="brand-name">{{ t.app_title }}</div>
+            <div class="brand-sub" data-i18n="app_subtitle">{{ t.app_subtitle }}</div>
+          </div>
+        </div>
+
+        <nav class="nav-list">
+          <a href="/" class="nav-link {% if active_page == 'home' %}active{% endif %}" data-i18n="nav_home">{{ t.nav_home }}</a>
+          <a href="/library" class="nav-link {% if active_page == 'library' %}active{% endif %}" data-i18n="nav_library">{{ t.nav_library }}</a>
+          <a href="/focus" class="nav-link {% if active_page == 'focus' %}active{% endif %}" data-i18n="nav_focus">{{ t.nav_focus }}</a>
+          <a href="/achievements" class="nav-link {% if active_page == 'achievements' %}active{% endif %}" data-i18n="nav_achievements">{{ t.nav_achievements }}</a>
+          <a href="/history" class="nav-link {% if active_page == 'history' %}active{% endif %}" data-i18n="nav_history">{{ t.nav_history }}</a>
+          <a href="/settings" class="nav-link {% if active_page == 'settings' %}active{% endif %}" data-i18n="nav_settings">{{ t.nav_settings }}</a>
+        </nav>
+
+        <div class="sidebar-footer">
+          <div class="focus-mini" id="sidebar-focus-pill">
+            <span class="dot"></span>
+            <span id="sidebar-focus-text">{{ status.focus.phase }} · {{ status.focus.remaining_formatted }}</span>
+          </div>
+          <button type="button" id="lang-switch-btn" class="btn btn-secondary btn-full" data-target-lang="{{ other_lang }}">
+            {{ t.lang_switch_label }}
+          </button>
+        </div>
+      </aside>
+
+      <div class="main-wrap">
+        <header class="topbar">
+          <div class="topbar-status">
+            <span class="badge badge-state" id="topbar-state-badge">{{ status.state }}</span>
+            <span class="meta-chip"><span data-i18n="fps_label">{{ t.fps_label }}</span>: <strong id="topbar-fps">{{ status.fps }}</strong></span>
+            <span class="meta-chip"><span data-i18n="playback_status">{{ t.playback_status }}</span>: <strong id="topbar-playback">{{ status.playback.status }}</strong></span>
+          </div>
+          <div class="topbar-actions">
+            <button type="button" id="mobile-nav-toggle" class="btn btn-secondary mobile-only" aria-label="Toggle Menu">☰</button>
+          </div>
+        </header>
+
+        <main class="main-content">
+          {% block content %}{% endblock %}
+        </main>
+      </div>
+    </div>
+
+    <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+    <script id="i18n-bootstrap" type="application/json">{{ all_translations | tojson }}</script>
+    <script src="/static/app.js"></script>
+    {% block scripts %}{% endblock %}
+  </body>
+</html>

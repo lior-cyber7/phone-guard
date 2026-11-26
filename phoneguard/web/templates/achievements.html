@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-header">
+  <h1 class="page-title" data-i18n="achievements_title">{{ t.achievements_title }}</h1>
+  <span class="meta-chip" id="ach-summary-chip">{{ achievements.unlocked_count }} / {{ achievements.total }}</span>
+</div>
+
+<div id="achievements-grid" class="achievements-grid"></div>
+{% endblock %}

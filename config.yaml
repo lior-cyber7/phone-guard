@@ -1,0 +1,137 @@
+app:
+  name: "PhoneGuard Memes"
+  environment: "development"
+
+camera:
+  source: 0
+  width: 1280
+  height: 720
+  fps: 30
+  loop_video_file: true
+  start_paused: false
+  reconnect_delay_sec: 2.0
+  max_reconnect_delay_sec: 30.0
+  read_timeout_sec: 5.0
+
+detection:
+  model_path: "yolov8n.pt"
+  device: "auto"
+  confidence_threshold: 0.45
+  high_confidence_threshold: 0.72
+  person_confidence_threshold: 0.35
+  strategy: "hybrid"
+  proximity_margin_ratio: 0.25
+  person_upper_body_ratio: 0.75
+  process_every_n_frames: 1
+  input_size: 640
+  roi: null
+  confirm_frames: 8
+  absence_timeout_sec: 3.0
+
+playback:
+  memes_dir: "./memes"
+  jackpot_dir: "./memes/jackpot"
+  jackpot_chance: 0.05
+  mode: "until_gone"
+  cooldown_sec: 10.0
+  monitor_index: 0
+  volume: 85
+  muted: false
+  fit_mode: "blur_pad"
+  preferred_backend: "auto"
+  show_rarity_banner: true
+  show_legendary_banner: true
+  legendary_banner_text: "LEGENDARY ENCOUNTER!"
+  legendary_banner_sec: 2.5
+  supported_extensions:
+    - ".mp4"
+    - ".mkv"
+    - ".webm"
+    - ".mov"
+    - ".gif"
+
+meme_engine:
+  rarity_probabilities:
+    common: 0.60
+    rare: 0.25
+    epic: 0.12
+    legendary: 0.03
+  recent_history_size: 5
+  recent_play_penalty: 0.25
+  max_rarity_streak: 2
+  pity_rare_plus_threshold: 5
+  pity_epic_plus_threshold: 12
+  cycle_before_repeat: true
+  metadata_file: "./memes/library.json"
+  disabled_videos: []
+  reel_mode_enabled: false
+  reel_sequence_min: 2
+  reel_sequence_max: 3
+
+gestures:
+  enabled: true
+  hold_duration_sec: 0.7
+  cooldown_sec: 2.0
+  min_detection_confidence: 0.65
+  min_tracking_confidence: 0.60
+  stability_frames: 3
+  process_every_n_frames: 2
+  like_score_delta: 0.25
+  thumbs_up_action: "like"
+  enabled_gestures:
+    - "OPEN_PALM"
+    - "PEACE_SIGN"
+    - "FIST"
+    - "THUMBS_UP"
+
+head_pose:
+  enabled: false
+  explicit_opt_in: false
+  yaw_threshold_deg: 20.0
+  pitch_up_threshold_deg: 15.0
+  pitch_down_threshold_deg: -15.0
+  hold_duration_sec: 1.5
+  cooldown_sec: 8.0
+  stability_frames: 3
+  process_every_n_frames: 3
+  min_detection_confidence: 0.60
+  min_tracking_confidence: 0.60
+  emit_looking_down: true
+  emit_looking_away: true
+  emit_looking_forward: false
+  mapped_tag: null
+  rarity_boost_tier: null
+  rarity_boost_multiplier: 1.5
+
+dashboard:
+  enabled: true
+  host: "127.0.0.1"
+  port: 8000
+  allow_public_bind: false
+  language: "ar"
+  max_upload_mb: 100
+  thumbnails_dir: "./data/thumbnails"
+  auto_watch_memes_dir: true
+  watch_interval_sec: 2.0
+  privacy_blur_camera: false
+  privacy_hide_paths: true
+
+focus:
+  focus_minutes: 25
+  short_break_minutes: 5
+  long_break_minutes: 15
+  rounds_before_long_break: 4
+  phone_behavior_during_focus: "gentle_reminder"
+  break_fun_enabled: true
+  break_allow_memes: true
+  hotkey_toggle: "ctrl+shift+f"
+
+database:
+  path: "./data/phoneguard.db"
+  wal_mode: true
+
+logging:
+  level: "INFO"
+  log_dir: "./logs"
+  max_bytes: 5242880
+  backup_count: 3

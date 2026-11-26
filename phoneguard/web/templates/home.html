@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-header">
+  <h1 class="page-title" data-i18n="nav_home">{{ t.nav_home }}</h1>
+  <div class="btn-group">
+    <button type="button" class="btn btn-primary" id="btn-det-start" data-i18n="btn_start">{{ t.btn_start }}</button>
+    <button type="button" class="btn btn-secondary" id="btn-det-pause" data-i18n="btn_pause">{{ t.btn_pause }}</button>
+    <button type="button" class="btn btn-danger" id="btn-det-stop" data-i18n="btn_stop">{{ t.btn_stop }}</button>
+  </div>
+</div>
+
+<div class="grid-home">
+  <section class="card preview-card">
+    <div class="card-header">
+      <h2 class="card-title" data-i18n="camera_preview">{{ t.camera_preview }}</h2>
+      <div class="toggle-row">
+        <label class="switch-label">
+          <input type="checkbox" id="toggle-overlays" {% if status.overlays_enabled %}checked{% endif %} />
+          <span data-i18n="overlays_toggle">{{ t.overlays_toggle }}</span>
+        </label>
+        <label class="switch-label">
+          <input type="checkbox" id="toggle-privacy-blur" {% if status.privacy_blur_camera %}checked{% endif %} />
+          <span data-i18n="privacy_blur_toggle">{{ t.privacy_blur_toggle }}</span>
+        </label>
+      </div>
+    </div>
+
+    <div class="preview-frame-box">
+      <img id="live-camera-img" src="/api/camera/preview?overlays=1" alt="Camera Preview" class="preview-img" />
+    </div>
+
+    <div class="preview-footer">
+      <div class="btn-group">
+        <button type="button" class="btn btn-secondary" id="btn-meme-skip" data-i18n="btn_skip">{{ t.btn_skip }}</button>
+        <button type="button" class="btn btn-secondary" id="btn-meme-mute" data-i18n="btn_mute">{{ t.btn_mute }}</button>
+      </div>
+      <span class="muted-text" id="home-camera-note">
+        {% if status.camera.connected %}{{ t.connected }}{% else %}{{ t.camera_unavailable }}{% endif %}
+      </span>
+    </div>
+  </section>
+
+  <aside class="stack-col">
+    <section class="card">
+      <h2 class="card-title" data-i18n="system_state">{{ t.system_state }}</h2>
+      <div class="kv-list">
+        <div class="kv-row"><span data-i18n="system_state">{{ t.system_state }}</span><strong id="home-state">{{ status.state }}</strong></div>
+        <div class="kv-row"><span data-i18n="fps_label">{{ t.fps_label }}</span><strong id="home-fps">{{ status.fps }}</strong></div>
+        <div class="kv-row"><span data-i18n="camera_status">{{ t.camera_status }}</span><strong id="home-cam-status">{% if status.camera.connected %}{{ t.connected }}{% elif status.camera.paused %}{{ t.paused }}{% else %}{{ t.disconnected }}{% endif %}</strong></div>
+        <div class="kv-row"><span data-i18n="playback_status">{{ t.playback_status }}</span><strong id="home-play-status">{{ status.playback.status }}</strong></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2 class="card-title" data-i18n="quick_stats">{{ t.quick_stats }}</h2>
+      <div class="stats-mini-grid">
+        <div class="stat-tile">
+          <div class="stat-num" id="stat-daily-det">{{ status.quick_stats.daily_detections }}</div>
+          <div class="stat-lbl" data-i18n="today_detections">{{ t.today_detections }}</div>
+        </div>
+        <div class="stat-tile">
+          <div class="stat-num" id="stat-daily-plays">{{ status.quick_stats.daily_plays }}</div>
+          <div class="stat-lbl" data-i18n="today_plays">{{ t.today_plays }}</div>
+        </div>
+        <div class="stat-tile">
+          <div class="stat-num" id="stat-lib-count">{{ status.quick_stats.library_enabled }}/{{ status.quick_stats.library_total }}</div>
+          <div class="stat-lbl" data-i18n="library_count">{{ t.library_count }}</div>
+        </div>
+        <div class="stat-tile">
+          <div class="stat-num" id="stat-focus-streak">{{ status.quick_stats.focus_streak }}</div>
+          <div class="stat-lbl" data-i18n="focus_streak">{{ t.focus_streak }}</div>
+        </div>
+      </div>
+    </section>
+  </aside>
+</div>
+{% endblock %}

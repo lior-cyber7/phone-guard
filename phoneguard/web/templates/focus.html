@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-header">
+  <h1 class="page-title" data-i18n="focus_title">{{ t.focus_title }}</h1>
+  <span class="meta-chip" data-i18n="focus_hotkey_hint">{{ t.focus_hotkey_hint }}</span>
+</div>
+
+<div class="grid-focus">
+  <section class="card focus-timer-card">
+    <div id="focus-phase-badge" class="badge badge-focus">{{ status.focus.phase }}</div>
+    <div id="focus-countdown" class="countdown-display">{{ status.focus.remaining_formatted }}</div>
+    <div class="focus-progress-track">
+      <div id="focus-progress-bar" class="progress-bar"></div>
+    </div>
+
+    <div class="focus-suppression-note" id="focus-suppression-note">
+      {% if status.focus.suppress_playback %}{{ t.focus_suppression_badge }}{% else %}{{ t.focus_break_badge }}{% endif %}
+    </div>
+
+    <div class="btn-group center-row">
+      <button type="button" class="btn btn-primary" id="btn-focus-start" data-i18n="btn_focus_start">{{ t.btn_focus_start }}</button>
+      <button type="button" class="btn btn-secondary" id="btn-focus-pause" data-i18n="btn_pause">{{ t.btn_pause }}</button>
+      <button type="button" class="btn btn-secondary" id="btn-focus-resume" data-i18n="btn_focus_resume">{{ t.btn_focus_resume }}</button>
+      <button type="button" class="btn btn-secondary" id="btn-focus-skip" data-i18n="btn_focus_skip">{{ t.btn_focus_skip }}</button>
+      <button type="button" class="btn btn-danger" id="btn-focus-stop" data-i18n="btn_stop">{{ t.btn_stop }}</button>
+    </div>
+
+    <div class="stats-mini-grid focus-stats-row">
+      <div class="stat-tile">
+        <div class="stat-num" id="focus-round-val">{{ status.focus.current_round }}/{{ status.focus.rounds_before_long_break }}</div>
+        <div class="stat-lbl" data-i18n="focus_round">{{ t.focus_round }}</div>
+      </div>
+      <div class="stat-tile">
+        <div class="stat-num" id="focus-completed-val">{{ status.focus.completed_rounds }}</div>
+        <div class="stat-lbl" data-i18n="focus_completed_rounds">{{ t.focus_completed_rounds }}</div>
+      </div>
+      <div class="stat-tile">
+        <div class="stat-num" id="focus-streak-val">{{ status.focus.current_streak }}</div>
+        <div class="stat-lbl" data-i18n="focus_streak">{{ t.focus_streak }}</div>
+      </div>
+      <div class="stat-tile">
+        <div class="stat-num" id="focus-interrupts-val">{{ status.focus.total_interruptions }}</div>
+        <div class="stat-lbl" data-i18n="focus_interruptions">{{ t.focus_interruptions }}</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title" data-i18n="focus_settings_title">{{ t.focus_settings_title }}</h2>
+    <form id="focus-config-form" class="form-stack">
+      <label class="field-group">
+        <span data-i18n="focus_minutes">{{ t.focus_minutes }}</span>
+        <input type="number" id="cfg-focus-min" min="1" max="180" value="{{ status.focus.config.focus_minutes }}" class="input-control" />
+      </label>
+      <label class="field-group">
+        <span data-i18n="short_break_minutes">{{ t.short_break_minutes }}</span>
+        <input type="number" id="cfg-short-break" min="1" max="60" value="{{ status.focus.config.short_break_minutes }}" class="input-control" />
+      </label>
+      <label class="field-group">
+        <span data-i18n="long_break_minutes">{{ t.long_break_minutes }}</span>
+        <input type="number" id="cfg-long-break" min="1" max="120" value="{{ status.focus.config.long_break_minutes }}" class="input-control" />
+      </label>
+      <label class="field-group">
+        <span data-i18n="rounds_before_long">{{ t.rounds_before_long }}</span>
+        <input type="number" id="cfg-focus-rounds" min="1" max="12" value="{{ status.focus.config.rounds_before_long_break }}" class="input-control" />
+      </label>
+      <label class="field-group">
+        <span data-i18n="phone_behavior">{{ t.phone_behavior }}</span>
+        <select id="cfg-focus-behavior" class="input-control">
+          <option value="gentle_reminder" {% if status.focus.config.phone_behavior_during_focus == 'gentle_reminder' %}selected{% endif %} data-i18n="behavior_gentle">{{ t.behavior_gentle }}</option>
+          <option value="silent" {% if status.focus.config.phone_behavior_during_focus == 'silent' %}selected{% endif %} data-i18n="behavior_silent">{{ t.behavior_silent }}</option>
+        </select>
+      </label>
+      <label class="switch-label">
+        <input type="checkbox" id="cfg-break-memes" {% if status.focus.config.break_allow_memes %}checked{% endif %} />
+        <span data-i18n="break_allow_memes">{{ t.break_allow_memes }}</span>
+      </label>
+      <button type="submit" class="btn btn-primary" data-i18n="save">{{ t.save }}</button>
+    </form>
+  </section>
+</div>
+{% endblock %}

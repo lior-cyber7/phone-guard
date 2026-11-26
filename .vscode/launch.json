@@ -1,0 +1,63 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "PhoneGuard (Live Webcam)",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "phoneguard.main",
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal",
+      "justMyCode": true,
+      "args": [
+        "--config",
+        "config.yaml"
+      ]
+    },
+    {
+      "name": "PhoneGuard (Video File Test)",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "phoneguard.main",
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal",
+      "justMyCode": true,
+      "args": [
+        "--config",
+        "config.yaml",
+        "--source",
+        "test_phone.mp4",
+        "--log-level",
+        "DEBUG"
+      ]
+    },
+    {
+      "name": "PhoneGuard (Dashboard Only)",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "phoneguard.main",
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal",
+      "justMyCode": true,
+      "args": [
+        "--config",
+        "config.yaml",
+        "--dashboard-only"
+      ]
+    },
+    {
+      "name": "PhoneGuard (Foundation Check & Exit)",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "phoneguard.main",
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal",
+      "justMyCode": true,
+      "args": [
+        "--config",
+        "config.yaml",
+        "--check-only"
+      ]
+    }
+  ]
+}

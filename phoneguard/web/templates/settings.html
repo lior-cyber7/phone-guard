@@ -1,0 +1,105 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-header">
+  <h1 class="page-title" data-i18n="settings_title">{{ t.settings_title }}</h1>
+</div>
+
+<form id="settings-form" class="settings-grid">
+  <section class="card form-stack">
+    <h2 class="card-title" data-i18n="sec_camera">{{ t.sec_camera }}</h2>
+    <label class="field-group"><span data-i18n="lbl_cam_source">{{ t.lbl_cam_source }}</span><input type="text" id="set-cam-source" class="input-control" value="{{ config.camera.source }}" /></label>
+    <label class="field-group"><span data-i18n="lbl_width">{{ t.lbl_width }}</span><input type="number" id="set-cam-width" class="input-control" value="{{ config.camera.width }}" /></label>
+    <label class="field-group"><span data-i18n="lbl_height">{{ t.lbl_height }}</span><input type="number" id="set-cam-height" class="input-control" value="{{ config.camera.height }}" /></label>
+    <label class="field-group"><span data-i18n="lbl_fps">{{ t.lbl_fps }}</span><input type="number" id="set-cam-fps" class="input-control" value="{{ config.camera.fps }}" /></label>
+  </section>
+
+  <section class="card form-stack">
+    <h2 class="card-title" data-i18n="sec_detection">{{ t.sec_detection }}</h2>
+    <label class="field-group"><span data-i18n="lbl_yolo_model">{{ t.lbl_yolo_model }}</span><input type="text" id="set-det-model" class="input-control" value="{{ config.detection.model_path }}" /></label>
+    <label class="field-group"><span data-i18n="lbl_device">{{ t.lbl_device }}</span>
+      <select id="set-det-device" class="input-control">
+        <option value="auto" {% if config.detection.device == 'auto' %}selected{% endif %}>auto</option>
+        <option value="cpu" {% if config.detection.device == 'cpu' %}selected{% endif %}>cpu</option>
+        <option value="cuda" {% if config.detection.device == 'cuda' %}selected{% endif %}>cuda</option>
+      </select>
+    </label>
+    <label class="field-group"><span data-i18n="lbl_strategy">{{ t.lbl_strategy }}</span>
+      <select id="set-det-strategy" class="input-control">
+        <option value="hybrid" {% if config.detection.strategy == 'hybrid' %}selected{% endif %}>hybrid</option>
+        <option value="proximity" {% if config.detection.strategy == 'proximity' %}selected{% endif %}>proximity</option>
+        <option value="sustained" {% if config.detection.strategy == 'sustained' %}selected{% endif %}>sustained</option>
+      </select>
+    </label>
+    <label class="field-group"><span data-i18n="lbl_confidence">{{ t.lbl_confidence }}</span><input type="number" step="0.01" min="0.05" max="0.99" id="set-det-conf" class="input-control" value="{{ config.detection.confidence_threshold }}" /></label>
+    <label class="field-group"><span data-i18n="lbl_confirm_frames">{{ t.lbl_confirm_frames }}</span><input type="number" min="1" id="set-det-frames" class="input-control" value="{{ config.detection.confirm_frames }}" /></label>
+  </section>
+
+  <section class="card form-stack">
+    <h2 class="card-title" data-i18n="sec_playback">{{ t.sec_playback }}</h2>
+    <label class="field-group"><span data-i18n="lbl_playback_mode">{{ t.lbl_playback_mode }}</span>
+      <select id="set-play-mode" class="input-control">
+        <option value="until_gone" {% if config.playback.mode == 'until_gone' %}selected{% endif %}>until_gone</option>
+        <option value="play_once" {% if config.playback.mode == 'play_once' %}selected{% endif %}>play_once</option>
+      </select>
+    </label>
+    <label class="field-group"><span data-i18n="lbl_fit_mode">{{ t.lbl_fit_mode }}</span>
+      <select id="set-play-fit" class="input-control">
+        <option value="blur_pad" {% if config.playback.fit_mode == 'blur_pad' %}selected{% endif %}>blur_pad</option>
+        <option value="contain" {% if config.playback.fit_mode == 'contain' %}selected{% endif %}>contain</option>
+        <option value="cover" {% if config.playback.fit_mode == 'cover' %}selected{% endif %}>cover</option>
+      </select>
+    </label>
+    <label class="field-group"><span data-i18n="lbl_backend">{{ t.lbl_backend }}</span>
+      <select id="set-play-backend" class="input-control">
+        <option value="auto" {% if config.playback.preferred_backend == 'auto' %}selected{% endif %}>auto</option>
+        <option value="vlc" {% if config.playback.preferred_backend == 'vlc' %}selected{% endif %}>vlc</option>
+        <option value="opencv" {% if config.playback.preferred_backend == 'opencv' %}selected{% endif %}>opencv</option>
+      </select>
+    </label>
+    <label class="field-group"><span data-i18n="lbl_monitor_index">{{ t.lbl_monitor_index }}</span><input type="number" min="0" id="set-play-monitor" class="input-control" value="{{ config.playback.monitor_index }}" /></label>
+    <label class="field-group"><span data-i18n="lbl_cooldown">{{ t.lbl_cooldown }}</span><input type="number" step="0.5" min="0" id="set-play-cooldown" class="input-control" value="{{ config.playback.cooldown_sec }}" /></label>
+    <label class="field-group"><span data-i18n="lbl_volume">{{ t.lbl_volume }}</span><input type="number" min="0" max="100" id="set-play-volume" class="input-control" value="{{ config.playback.volume }}" /></label>
+    <label class="switch-label"><input type="checkbox" id="set-play-muted" {% if config.playback.muted %}checked{% endif %} /><span data-i18n="lbl_muted">{{ t.lbl_muted }}</span></label>
+    <label class="switch-label"><input type="checkbox" id="set-reel-mode" {% if config.meme_engine.reel_mode_enabled %}checked{% endif %} /><span data-i18n="lbl_reel_mode">{{ t.lbl_reel_mode }}</span></label>
+  </section>
+
+  <section class="card form-stack">
+    <h2 class="card-title" data-i18n="sec_rarity">{{ t.sec_rarity }}</h2>
+    <label class="field-group"><span data-i18n="lbl_common">{{ t.lbl_common }}</span><input type="number" step="0.01" min="0" max="1" id="set-prob-common" class="input-control" value="{{ config.meme_engine.rarity_probabilities.common }}" /></label>
+    <label class="field-group"><span data-i18n="lbl_rare">{{ t.lbl_rare }}</span><input type="number" step="0.01" min="0" max="1" id="set-prob-rare" class="input-control" value="{{ config.meme_engine.rarity_probabilities.rare }}" /></label>
+    <label class="field-group"><span data-i18n="lbl_epic">{{ t.lbl_epic }}</span><input type="number" step="0.01" min="0" max="1" id="set-prob-epic" class="input-control" value="{{ config.meme_engine.rarity_probabilities.epic }}" /></label>
+    <label class="field-group"><span data-i18n="lbl_legendary">{{ t.lbl_legendary }}</span><input type="number" step="0.01" min="0" max="1" id="set-prob-legendary" class="input-control" value="{{ config.meme_engine.rarity_probabilities.legendary }}" /></label>
+  </section>
+
+  <section class="card form-stack">
+    <h2 class="card-title" data-i18n="sec_gestures_pose">{{ t.sec_gestures_pose }}</h2>
+    <label class="switch-label"><input type="checkbox" id="set-gest-enabled" {% if config.gestures.enabled %}checked{% endif %} /><span data-i18n="lbl_gestures_enable">{{ t.lbl_gestures_enable }}</span></label>
+    <label class="switch-label"><input type="checkbox" id="set-head-optin" {% if config.head_pose.explicit_opt_in %}checked{% endif %} /><span data-i18n="lbl_head_optin">{{ t.lbl_head_optin }}</span></label>
+    <label class="switch-label"><input type="checkbox" id="set-head-enabled" {% if config.head_pose.enabled %}checked{% endif %} /><span data-i18n="lbl_head_enable">{{ t.lbl_head_enable }}</span></label>
+    <label class="field-group"><span data-i18n="lbl_head_tag">{{ t.lbl_head_tag }}</span><input type="text" id="set-head-tag" class="input-control" value="{{ config.head_pose.mapped_tag or '' }}" /></label>
+    <label class="field-group"><span data-i18n="lbl_head_boost">{{ t.lbl_head_boost }}</span>
+      <select id="set-head-boost" class="input-control">
+        <option value="" {% if not config.head_pose.rarity_boost_tier %}selected{% endif %}>--</option>
+        <option value="common" {% if config.head_pose.rarity_boost_tier == 'common' %}selected{% endif %}>common</option>
+        <option value="rare" {% if config.head_pose.rarity_boost_tier == 'rare' %}selected{% endif %}>rare</option>
+        <option value="epic" {% if config.head_pose.rarity_boost_tier == 'epic' %}selected{% endif %}>epic</option>
+        <option value="legendary" {% if config.head_pose.rarity_boost_tier == 'legendary' %}selected{% endif %}>legendary</option>
+      </select>
+    </label>
+  </section>
+
+  <section class="card form-stack">
+    <h2 class="card-title" data-i18n="sec_privacy_lang">{{ t.sec_privacy_lang }}</h2>
+    <label class="switch-label"><input type="checkbox" id="set-priv-blur" {% if config.dashboard.privacy_blur_camera %}checked{% endif %} /><span data-i18n="lbl_blur_preview">{{ t.lbl_blur_preview }}</span></label>
+    <label class="switch-label"><input type="checkbox" id="set-priv-paths" {% if config.dashboard.privacy_hide_paths %}checked{% endif %} /><span data-i18n="lbl_hide_paths">{{ t.lbl_hide_paths }}</span></label>
+    <label class="field-group"><span data-i18n="lbl_language">{{ t.lbl_language }}</span>
+      <select id="set-dash-lang" class="input-control">
+        <option value="ar" {% if config.dashboard.language == 'ar' %}selected{% endif %}>العربية (RTL)</option>
+        <option value="en" {% if config.dashboard.language == 'en' %}selected{% endif %}>English (LTR)</option>
+      </select>
+    </label>
+    <button type="submit" class="btn btn-primary" data-i18n="settings_save">{{ t.settings_save }}</button>
+    <div id="settings-feedback" class="feedback-line"></div>
+  </section>
+</form>
+{% endblock %}
